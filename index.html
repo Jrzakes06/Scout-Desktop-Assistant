@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:"><title>Scout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9f6f4;font:14px 'Segoe UI';user-select:none;overflow:hidden}
+canvas{position:absolute;left:0;top:0;cursor:grab}canvas:active{cursor:grabbing}
+main{display:none}.open main{display:block;height:530px;border-radius:20px;background:radial-gradient(ellipse at 18% 50%,#285359,transparent 43%),#101d24;border:1px solid #375059}
+header{height:67px;padding:17px 22px;-webkit-app-region:drag;font-size:21px;font-weight:650}header button{float:right;-webkit-app-region:no-drag}
+section{margin-left:302px;padding:0 22px 0 10px}
+small,label{font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#90b3ba}small{margin-left:12px}
+button,select{background:#253b44;color:inherit;border:0;padding:9px 13px;border-radius:9px;cursor:pointer;font:600 13px 'Segoe UI'}button:hover,select:hover{background:#36545c}
+#add,.active{background:#80eed0;color:#103333}#add:hover,.active:hover{background:#afffe6}
+h2{margin:4px 0 13px;font-size:19px}#add{float:right}#list{height:179px;overflow:auto;scrollbar-color:#45616b transparent}
+#list button{width:100%;text-align:left;margin-bottom:6px;padding:11px 14px}i{float:right;font-style:normal;opacity:.8}
+p{color:#9dc0c4;font-size:13px;height:34px;margin:6px 0}
+label{display:flex;justify-content:space-between;align-items:center;margin:7px 0}select{width:260px}
+footer{position:absolute;bottom:23px;left:0;width:300px;text-align:center}
+#gear{position:absolute;top:8px;right:9px;opacity:0;border-radius:50%;font-size:18px;padding:4px 10px}body:hover #gear{opacity:1}.open #gear{display:none}
+</style>
+<main><header>Scout <small>◆ &nbsp; MOTION STUDIO</small><button id="done">Back to desktop &nbsp; ↘</button></header>
+<section><button id="add">＋ Import GLB</button><input type=file hidden accept=".glb" id="pick"><h2>Animation library</h2><div id="list"></div><p id="status"></p><h2>Play automatically</h2><div id="slots"></div></section>
+<footer><button id="life">Desktop life</button> <button id="template">Rig ↗</button> <button id="quit">Quit</button></footer></main>
+<button id="gear">⋯</button><script defer src="bundle.js"></script>

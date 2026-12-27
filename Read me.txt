@@ -1,0 +1,38 @@
+﻿DESKTOP LIFE UPDATE
+Right-click Scout and select Desktop life or press Ctrl + Alt + Shift + L. See Desktop Life.md for controls, privacy, behavior and limitations. Ctrl + Alt + Shift + H toggles visibility, P pauses and R resets position.
+
+SCOUT DESKTOP   /   Windows x64
+
+Double-click Start Scout.cmd. Keep the folder together. The GitHub edition requires Node.js 22.12 or newer and internet for first launch. Blender is optional. Scout greets you once and then breathes. Drag the body to move it. Click once for Bounce. Right-click Scout or use the dots to open Motion Studio. Launching again also opens the studio. Use Quit Scout to exit.
+
+Select a row to loop a preview. The three menus save immediately. Back to desktop starts idle. Restart to see Greeting. Click the × beside an imported clip twice to delete it after unassigning it. Files and preferences stay local. Clip data uses Chromium local storage under %APPDATA%\ScoutDesktop and is specific to the app location. Keep your GLBs as backups. Storage is limited, so use short clips. Delete unused imports if saving fails.
+
+MAKE A CLIP IN BLENDER 5.3
+1. Rig template reveals Scout.blend. Open it and Save As a new working file elsewhere. Leave all 51 bones, names, parents, rest transforms and object transforms unchanged.
+2. Select Desktop Assistant. In Pose Mode create an action in the Action Editor. Key local bone rotations at frame 1 and at later poses. For a first test rotate the head slightly, then return to neutral. Set the scene range to match. Use matching endpoints for loops. Keep gaze near neutral and avoid tight elbow bends. The original sleeves can bunch and the eyes can clip.
+3. Return to Object Mode. Select only the armature. File > Export > glTF 2.0. Use GLB, Selected Objects, default +Y Up, skins on, all bones including controls, Animation on, Active Actions merged, sampling every frame. Turn off animation optimization for the closest match to the examples. Keep the intended action active. Export to a new filename outside this folder.
+4. In Motion Studio choose Import GLB. Try Hello.glb here first to test the workflow. A duplicate gets a numeric suffix. Review the preview before assigning. Import reads skeletal motion only, never replaces Scout. Use trusted self-contained GLBs under 32 MB. A different rig or changed rest pose requires re-export from the template. No automatic retargeting. Large motions may leave the fixed viewing area. Transparent margins can intercept clicks near the body.
+
+SOURCE AND CHECKS
+main.js manages Electron windows. preload.js bridges the renderer. index.html and viewer.js implement the studio and Three.js animation. bundle.js is prebuilt. To rebuild in a development copy use npm ci then npm run build. The launcher creates a local Scout.exe from Electron. Run node_modules\electron\dist\Scout.exe . --check from a development copy for a separate-profile import and preview check that writes check.png. samples.py regenerates the four GLBs beside the open blend and imports Hello into a fresh Blender scene. Only run it in a scratch copy using blender --factory-startup -b Scout.blend -P samples.py. It overwrites those GLBs.
+
+POSE THE HANDS
+Open Scout.blend in Blender 5.3. Select Desktop Assistant and enter Pose Mode. In Armature Data > Bone Collections, use Fingers to isolate the new controls. Select a finger and frame it with Numpad . for a close view. The palm still follows hand.L or hand.R.
+
+Each side has index, middle, ring and pinky chains numbered 01 (base), 02 and 03 (tip). Each thumb has 01 and 02. For example, select index.01.L and press R X X 30 Enter for a local bend. Try 20 degrees at the next joint. For several selected bones use Individual Origins and local axes. Alt+R clears selected rotations. Insert rotation keys on each bone you animate. Keep bends moderate because the short stylized fingers have no collision limits.
+
+Preview Finger Curl in the library for a staggered curl on both hands. Finger Curl.glb also works as an import test. Export the entire armature even for a single moving finger. Original 23-bone clips still play with relaxed hands. The app checks the full 51-bone layout for clips with finger bones and rejects incomplete chains.
+
+fingers.py builds the new hand rig, checks each joint and generates Scout.glb and Finger Curl.glb. Run only on a scratch copy of the original 23-bone Scout.blend in background Blender. It saves over that working copy. The supplied 51-bone template is already ready to pose.
+
+HEAD TRACKING
+Move the pointer near Scout and his head follows. Tracking fades out between 235 and 375 Windows display units from his face. A left, middle or right mouse press elsewhere gets a glance lasting about 1.15 seconds, even across monitors. Clicking Scout also plays Mouse click. Right-clicking Scout opens the studio. Dragging and studio previews pause tracking.
+
+ScoutClicks.exe listens for mouse presses while Scout runs and passes only their coordinates to the app locally. It does not store click history or read other applications. Quit Scout to stop it. To rebuild the helper, compile ScoutClicks.cs using the Windows .NET Framework 4 compiler with /out:ScoutClicks.exe. The renderer imports attention.js for additive head motion.
+
+PLAY FETCH WITH THE HAT
+Hold the left mouse button on the crown or brim. Drag the cap away and Scout jumps to reach it. Flick and release to throw it, or hold still and release to drop it. Scout runs after the bouncing cap, crouches, puts it on and stays at the pickup spot. Escape ends the chase early while Scout has focus. Drag his body to move him normally. Right-click to open Motion Studio.
+
+The active play area is the work area of Scout's current monitor. The floor follows his standing height. The app temporarily expands the transparent window for the throw and lets clicks through during retrieval. The local helper now also signals left button release to avoid dropping the cap when focus changes. The procedural animation lives in hat.js and does not edit the Blender file or saved clips.
+
+

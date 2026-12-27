@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<title>Scout • Desktop life</title>
+<style>
+*{box-sizing:border-box}body{margin:24px;background:#101d24;color:#eff8f7;font:14px 'Segoe UI'}h1{margin:0;font-size:26px}header,nav,label{display:flex;align-items:center;justify-content:space-between;gap:8px}small,p{color:#9ebac2}button,input,select{border:0;border-radius:8px;background:#25404a;color:white;padding:9px;font:inherit;accent-color:#80eed0}button{cursor:pointer}button:hover,button.on{background:#80eed0;color:#132e33}section{background:#182b34;padding:16px;border-radius:14px;margin-top:15px}label{margin:5px 0;min-height:27px}h3{margin:0 0 10px;font-size:16px}input[type=range]{width:145px;padding:0}input[type=checkbox]{width:17px;height:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}#toggles{grid-template-columns:1fr 1fr;gap:0 20px}nav{justify-content:start;flex-wrap:wrap;margin-top:12px}#status{color:#80eed0}canvas{width:100%;background:#0d191f;border-radius:9px;margin-top:10px}#exclude{width:100%}p{margin:8px 0}output{color:#80eed0}
+</style>
+<header><div><h1>Desktop life</h1><div id="status">Connecting to Scout…</div></div><nav><button id="pause">Pause</button><button id="privacy">Privacy</button><button id="toggle">Hide</button><button id="reset">Reset position</button></nav></header>
+<p>Ctrl + Alt + Shift with L for controls, H to show or hide, P to pause, R to recover.</p>
+<div class="grid"><section><h3>Personality & movement</h3>
+<label>Style<select id="personality"><option>Curious</option><option>Playful</option><option>Quiet</option></select></label><div id="ranges"></div>
+<label>Fullscreen<select id="fullscreen"><option>Hide</option><option>Stay visible</option></select></label></section>
+<section><h3>Privacy & exclusions</h3><p>Privacy stops desktop sensors and global mouse reactions. Direct interaction still works. Pause also stops roaming.</p><p>Hide while these apps are active. Use comma-separated process names.</p><input id="exclude" placeholder="example.exe, another.exe"><p>Optional audio uses output peaks only. No recordings, screen images, text or filenames.</p></section></div>
+<section><h3>Interactions</h3><div class="grid" id="toggles"></div></section>
+<section><h3>Try a behavior</h3><nav id="demos"></nav><p id="detail"></p><canvas id="map" width="1100" height="470" hidden></canvas></section>
+<script src="life.js"></script>

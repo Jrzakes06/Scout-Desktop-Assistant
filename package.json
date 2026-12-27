@@ -1,0 +1,1 @@
+{"name":"scout-desktop","version":"1.0.0","main":"main.js","dependencies":{"electron":"42.11.18","esbuild":"0.28.2","three":"0.183.2"},"scripts":{"build":"esbuild viewer.js --bundle --outfile=bundle.js"}}
